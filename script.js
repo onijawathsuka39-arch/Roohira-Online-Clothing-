@@ -2368,6 +2368,8 @@ function updateWishlistCount() {
 
 // Store base catalog to merge with dynamic database updates cleanly
 const baseStaticProducts = JSON.parse(JSON.stringify(products));
+window.products = products;
+window.baseStaticProducts = baseStaticProducts;
 let productsListenerUnsubscribe = null;
 
 // Function to sync products from Firestore in REAL-TIME across all devices
@@ -2406,7 +2408,7 @@ function syncProducts(callback) {
         for (let i = products.length - 1; i >= 0; i--) {
             const p = products[i];
             const dbP = dbProductsMap[p.id];
-            if (hasDbProducts && (!dbP || dbP.isDeleted === true || dbP.deleted === true)) {
+            if (dbP && (dbP.isDeleted === true || dbP.deleted === true)) {
                 products.splice(i, 1);
                 continue;
             }
@@ -2565,9 +2567,29 @@ function syncProducts(callback) {
             if (window.lucide) lucide.createIcons();
         }
 
+        // Cache products locally so offline/permission issues never break the shop
+        try {
+            if (products.length > 0) {
+                localStorage.setItem('roohira_cached_products', JSON.stringify(products));
+            }
+        } catch (e) {}
+
         document.dispatchEvent(new CustomEvent('productsSynced', { detail: products }));
     }, err => {
-        console.error("Firestore onSnapshot error:", err);
+        console.warn("Firestore products onSnapshot warning:", err);
+        // Fall back to localStorage cache or baseStaticProducts if empty
+        if (products.length === 0) {
+            try {
+                const cached = JSON.parse(localStorage.getItem('roohira_cached_products') || '[]');
+                if (cached.length > 0) {
+                    cached.forEach(it => products.push(it));
+                }
+            } catch(e) {}
+            if (products.length === 0 && Array.isArray(baseStaticProducts)) {
+                baseStaticProducts.forEach(item => products.push(JSON.parse(JSON.stringify(item))));
+            }
+        }
+        document.dispatchEvent(new CustomEvent('productsSynced', { detail: products }));
     });
 }
 

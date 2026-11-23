@@ -5744,4 +5744,118 @@ h1,
   }
 }
 
+/* ==========================================================================
+   VISIT OUR PYTHON STORE - HERO BANNER CTA BUTTON & RESPONSIVE STYLES
+   ========================================================================== */
+.btn-python-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.05rem 2.2rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #150E0A 0%, #28160E 50%, #151F2E 100%);
+  border: 1.5px solid #C6A26B;
+  border-radius: var(--radius-xs, 4px);
+  box-shadow: 0 4px 16px rgba(26, 15, 10, 0.22), 0 0 0 1px rgba(198, 162, 107, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.btn-python-store [data-lucide],
+.btn-python-store i.store-icon {
+  width: 18px;
+  height: 18px;
+  color: #DFCA9B;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-python-store .python-store-arrow {
+  font-size: 0.78rem;
+  color: #DFCA9B;
+  opacity: 0.85;
+  transition: transform 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.btn-python-store::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), rgba(223, 202, 155, 0.35), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.75s ease;
+  pointer-events: none;
+}
+
+.btn-python-store:hover {
+  background: linear-gradient(135deg, #24140E 0%, #382015 50%, #1e334d 100%);
+  color: #DFCA9B !important;
+  border-color: #DFCA9B;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(26, 15, 10, 0.35), 0 0 20px rgba(198, 162, 107, 0.35);
+}
+
+.btn-python-store:hover::after {
+  left: 140%;
+}
+
+.btn-python-store:hover [data-lucide],
+.btn-python-store:hover i.store-icon {
+  transform: scale(1.15);
+  color: #FFFFFF;
+}
+
+.btn-python-store:hover .python-store-arrow {
+  transform: translate(2px, -2px);
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+.btn-python-store:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(26, 15, 10, 0.25);
+}
+
+/* Mobile & Tablet Responsiveness for Main Banner Action Buttons */
+@media (max-width: 640px) {
+  .hero-action-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .hero-action-group .btn {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 0.95rem 1.25rem !important;
+    font-size: 0.88rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    min-height: 48px !important;
+  }
+
+  .hero-action-group a[href*="dtf"] {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 0 !important;
+  }
+}
+
 
