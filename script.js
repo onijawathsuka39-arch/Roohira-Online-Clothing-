@@ -165,67 +165,7 @@ const colorNames = {
     '#a020f0': 'Purple'
 };
 
-const products = [
-    {
-        id: '23', name: 'Long Design Frock', category: 'Frock', sections: ['Womens'], isNewArrival: true, isFeatured: true,
-        images: [
-            'https://i.ibb.co/CKNLnKPW/Chat-GPT-Image-Aug-3-2026-12-13-02-PM.png',
-            'https://i.ibb.co/5WMrGVJn/Chat-GPT-Image-Aug-3-2026-12-07-29-PM.png',
-            'https://i.ibb.co/twtnzycD/Chat-GPT-Image-Aug-3-2026-12-04-41-PM-1.png'
-        ],
-        brand: 'Roohira',
-        sizes: {
-            'Free Size': { price: 2250, oldPrice: 2600 }
-        },
-        colors: ['#e6a100', '#f5e6c8', '#800000'], stock: 10,
-        desc: 'Long Design Frock by Roohira. An elegant and stylish long frock crafted from soft, lightweight premium fabric. Designed with a flattering silhouette and available in Dark Yellow, Light Yellow, and Maroon in versatile Free Size.'
-    },
-    {
-        id: '24', name: 'Long Batik Frock', category: 'Frock', sections: ['Womens'], isNewArrival: true, isFeatured: true,
-        images: [
-            'https://i.ibb.co/cdSLGG9/Chat-GPT-Image-Aug-3-2026-04-59-27-PM.png',
-            'https://i.ibb.co/yFMBjFbf/Chat-GPT-Image-Aug-3-2026-04-56-51-PM.png',
-            'https://i.ibb.co/20B313Xw/Aug-3-2026-04-53-46-PM.png',
-            'https://i.ibb.co/s9mgQnHb/Chat-GPT-Image-Aug-3-2026-04-46-45-PM.png'
-        ],
-        colorImages: {
-            '#0000ff': 'https://i.ibb.co/cdSLGG9/Chat-GPT-Image-Aug-3-2026-04-59-27-PM.png',
-            '#e6a100': 'https://i.ibb.co/yFMBjFbf/Chat-GPT-Image-Aug-3-2026-04-56-51-PM.png',
-            '#8B4513': 'https://i.ibb.co/20B313Xw/Aug-3-2026-04-53-46-PM.png',
-            '#800000': 'https://i.ibb.co/s9mgQnHb/Chat-GPT-Image-Aug-3-2026-04-46-45-PM.png'
-        },
-        brand: 'Roohira',
-        sizes: {
-            'XL': { price: 1500, oldPrice: 1850 },
-            '2XL': { price: 1500, oldPrice: 1850 }
-        },
-        colors: ['#0000ff', '#e6a100', '#8B4513', '#800000'], stock: 10,
-        desc: 'Long Batik Frock by Roohira. Beautiful traditional and modern fusion long batik frock available in Blue, Dark Yellow, Brown, and Maroon in XL and 2XL sizes.'
-    },
-    {
-        id: '25', name: 'White Blouse with Embroidery', category: 'Blouse', sections: ['Womens'], isNewArrival: true, isFeatured: true,
-        images: [
-            'https://i.ibb.co/dzYtF9G/Chat-GPT-Image-Aug-4-2026-12-25-15-PM.png',
-            'https://i.ibb.co/TBM1752f/Chat-GPT-Image-Aug-4-2026-12-28-42-PM.png',
-            'https://i.ibb.co/BH7rkYFB/Chat-GPT-Image-Aug-4-2026-12-36-48-PM.png',
-            'https://i.ibb.co/1tzMntQr/Chat-GPT-Image-Aug-4-2026-12-38-24-PM.png'
-        ],
-        colorImages: {
-            '#ffff00': 'https://i.ibb.co/dzYtF9G/Chat-GPT-Image-Aug-4-2026-12-25-15-PM.png',
-            '#a020f0': 'https://i.ibb.co/TBM1752f/Chat-GPT-Image-Aug-4-2026-12-28-42-PM.png',
-            '#0000ff': 'https://i.ibb.co/BH7rkYFB/Chat-GPT-Image-Aug-4-2026-12-36-48-PM.png',
-            '#008000': 'https://i.ibb.co/1tzMntQr/Chat-GPT-Image-Aug-4-2026-12-38-24-PM.png'
-        },
-        brand: 'Roohira',
-        sizes: {
-            'XL': { price: 1490, oldPrice: 1700 },
-            'XXL': { price: 1490, oldPrice: 1700 },
-            'XXXL': { price: 1490, oldPrice: 1700 }
-        },
-        colors: ['#ffff00', '#a020f0', '#0000ff', '#008000'], stock: 15,
-        desc: 'White Blouse with Embroidery by Roohira. A beautiful, lightweight premium blouse styled with intricate embroidery detail. Available in Yellow, Purple, Blue, and Green in XL, XXL, and XXXL sizes.'
-    }
-];
+const products = [];
 
 // Helper to open product details without ever flashing an old or wrong product image
 function openProductPage(productId) {
@@ -3158,6 +3098,15 @@ if (typeof window !== 'undefined' && window.location.pathname.includes('customiz
     } else {
         initRoohiraAnimations();
         initShopCardReveal();
+    }
+
+    // Load New Year 2027 celebration (header fireworks + wish modal, auto-stops 2027-01-20)
+    if (!window.__roohiraNewYearScriptRequested && !document.querySelector('script[src*="new-year.js"]')) {
+        window.__roohiraNewYearScriptRequested = true;
+        const nyScript = document.createElement('script');
+        nyScript.src = 'new-year.js';
+        nyScript.defer = true;
+        document.head.appendChild(nyScript);
     }
 })();
 
